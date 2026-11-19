@@ -1,0 +1,98 @@
+{
+  "per_class": {
+    "n01498041": {
+      "label": 0,
+      "name": "stingray",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n01824575": {
+      "label": 1,
+      "name": "coucal",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n02013706": {
+      "label": 2,
+      "name": "limpkin",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n02093647": {
+      "label": 3,
+      "name": "Bedlington terrier",
+      "found": 1258,
+      "train": 1132,
+      "val": 126,
+      "test": 50
+    },
+    "n02093754": {
+      "label": 4,
+      "name": "Border terrier",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n02927161": {
+      "label": 5,
+      "name": "butcher shop",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n03394916": {
+      "label": 6,
+      "name": "French horn",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n04116512": {
+      "label": 7,
+      "name": "rubber eraser",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n04507155": {
+      "label": 8,
+      "name": "umbrella",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    },
+    "n12267677": {
+      "label": 9,
+      "name": "acorn",
+      "found": 1300,
+      "train": 1170,
+      "val": 130,
+      "test": 50
+    }
+  },
+  "mode_stats": {
+    "mode_RGB": 13261,
+    "mode_L": 197
+  },
+  "rejected": [],
+  "totals": {
+    "train": 11662,
+    "val": 1296,
+    "test": 500
+  },
+  "resize": "short side -> 64 (Lanczos), centre crop 64x64",
+  "seed": 0,
+  "npz_sha256": "84c60a1fa163d4d82ba6c2b0687cfb463357f1a8df2aa19778244f436d53917e",
+  "content_sha256": "83b57b8a7b3d65aa04ece663fcc99b54551887256566b3126f9ec02979787c36"
+}
