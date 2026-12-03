@@ -1,0 +1,7 @@
+run,member,lr,seed,n_train,steps,params,train_time_s,infer_ms_per_img,peak_gpu_mem_MB,gpu,val_acc,val_f1
+finetune_lr0.001,Sohila Wael,0.001,0,11662,3000,953002,49.5,0.0427,269.7,Tesla T4,0.679,0.6761
+baseline_lr0.001,Sohila Wael,0.001,0,11662,3000,953002,48.0,0.0421,269.7,Tesla T4,0.7068,0.7018
+finetune_lr0.0003,Sohila Wael,0.0003,0,11662,3000,953002,48.6,0.0448,269.7,Tesla T4,0.659,0.6577
+baseline_lr0.0003,Sohila Wael,0.0003,0,11662,3000,953002,49.5,0.0412,269.7,Tesla T4,0.6512,0.6503
+finetune_lr0.0001,Sohila Wael,0.0001,0,11662,3000,953002,48.4,0.0443,269.7,Tesla T4,0.598,0.5981
+baseline_lr0.0001,Sohila Wael,0.0001,0,11662,3000,953002,49.6,0.0451,269.7,Tesla T4,0.5787,0.5766
