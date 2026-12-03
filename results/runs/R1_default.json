@@ -1,0 +1,25 @@
+{
+  "run": "R1_default",
+  "member": "Sohila Wael",
+  "config": {
+    "z_dim": 64,
+    "beta": 1.0,
+    "warmup": true,
+    "epochs": 40,
+    "lr": 0.001,
+    "batch_size": 128
+  },
+  "seed": 0,
+  "gpu": "Tesla T4",
+  "train_time_s": 120.4,
+  "peak_gpu_mem_MB": 367.7,
+  "final_val": {
+    "epoch": 40,
+    "train_rec": 6987.05838431913,
+    "train_kl": 94.56883629655127,
+    "val_recon_mse": 0.018122357596095207,
+    "val_kl": 93.7634450653453,
+    "val_neg_elbo": 7170.247084629388,
+    "val_active_units": 64
+  }
+}
