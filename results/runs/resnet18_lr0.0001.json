@@ -1,0 +1,15 @@
+{
+  "run": "resnet18_lr0.0001",
+  "member": "Sohila Wael",
+  "lr": 0.0001,
+  "seed": 0,
+  "n_train": 11662,
+  "steps": 2200,
+  "params": 11181642,
+  "train_time_s": 246.1,
+  "infer_ms_per_img": 0.3695,
+  "peak_gpu_mem_MB": 1309.0,
+  "gpu": "Tesla T4",
+  "val_acc": 0.9468,
+  "val_f1": 0.9467
+}

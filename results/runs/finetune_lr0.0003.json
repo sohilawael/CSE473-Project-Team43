@@ -6,10 +6,10 @@
   "n_train": 11662,
   "steps": 3700,
   "params": 953002,
-  "train_time_s": 58.1,
-  "infer_ms_per_img": 0.0428,
+  "train_time_s": 57.2,
+  "infer_ms_per_img": 0.0435,
   "peak_gpu_mem_MB": 269.7,
   "gpu": "Tesla T4",
-  "val_acc": 0.6566,
-  "val_f1": 0.6552
+  "val_acc": 0.6551,
+  "val_f1": 0.6533
 }

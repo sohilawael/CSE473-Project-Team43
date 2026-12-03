@@ -1,0 +1,12 @@
+{
+  "kind": "linear",
+  "lr": 0.003,
+  "hidden": null,
+  "seed": 1,
+  "steps": 3800,
+  "train_time_s": 4.33,
+  "params": 650,
+  "val_acc": 0.2978,
+  "val_f1": 0.2945,
+  "run": "linear_10pct_s1"
+}

@@ -1,0 +1,15 @@
+{
+  "run": "baseline_10pct_s2",
+  "member": "Sohila Wael",
+  "lr": 0.001,
+  "seed": 2,
+  "n_train": 1166,
+  "steps": 3300,
+  "params": 953002,
+  "train_time_s": 50.9,
+  "infer_ms_per_img": 0.0436,
+  "peak_gpu_mem_MB": 269.7,
+  "gpu": "Tesla T4",
+  "val_acc": 0.4969,
+  "val_f1": 0.493
+}
