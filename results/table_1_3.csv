@@ -1,0 +1,6 @@
+model,val_acc,val_f1,test_acc,test_f1,params,train_time_s,infer_ms_per_img,peak_gpu_mem_MB
+linear probe,0.3565,0.3509,0.342,0.3242,953002,4.6,0.0674,30.3
+mlp probe,0.4259,0.4245,0.394,0.3883,971562,4.53,0.0676,33.2
+fine-tuned encoder,0.6937,0.6919,0.638,0.6374,953002,61.3,0.0415,269.7
+supervised baseline,0.716,0.7144,0.646,0.6457,953002,72.2,0.0423,269.7
+ResNet-18 (pretrained reference),0.9537,0.9539,0.942,0.9416,11181642,302.0,0.3715,1309.0
