@@ -4,12 +4,12 @@
   "lr": 0.0001,
   "seed": 0,
   "n_train": 11662,
-  "steps": 5200,
+  "steps": 6000,
   "params": 953002,
-  "train_time_s": 84.0,
-  "infer_ms_per_img": 0.0446,
+  "train_time_s": 94.5,
+  "infer_ms_per_img": 0.0435,
   "peak_gpu_mem_MB": 269.7,
   "gpu": "Tesla T4",
-  "val_acc": 0.625,
-  "val_f1": 0.6226
+  "val_acc": 0.6397,
+  "val_f1": 0.6377
 }
