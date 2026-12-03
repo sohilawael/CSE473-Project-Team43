@@ -1,0 +1,4 @@
+run,member,lr,seed,n_train,steps,params,train_time_s,infer_ms_per_img,peak_gpu_mem_MB,gpu,val_acc,val_f1
+resnet18_lr0.0003,Sohila Wael,0.0003,0,11662,1600,11181642,179.3,0.371,1310.7,Tesla T4,0.9298,0.93
+resnet18_lr0.0001,Sohila Wael,0.0001,0,11662,2200,11181642,246.1,0.3695,1309.0,Tesla T4,0.9468,0.9467
+resnet18_lr3e-05,Sohila Wael,3e-05,0,11662,2700,11181642,302.0,0.3715,1309.0,Tesla T4,0.9537,0.9539
