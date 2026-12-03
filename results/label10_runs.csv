@@ -1,0 +1,10 @@
+kind,lr,hidden,seed,steps,train_time_s,params,val_acc,val_f1,run,member,n_train,infer_ms_per_img,peak_gpu_mem_MB,gpu,model
+linear,0.003,,0,2900,3.3,650,0.3025,0.2989,linear_10pct_s0,,,,,,linear
+,0.001,,0,2100,32.7,953002,0.4915,0.4863,finetune_10pct_s0,Sohila Wael,1166.0,0.0433,269.7,Tesla T4,finetune
+,0.001,,0,3100,47.8,953002,0.4938,0.4864,baseline_10pct_s0,Sohila Wael,1166.0,0.0433,269.7,Tesla T4,baseline
+linear,0.003,,1,3800,4.33,650,0.2978,0.2945,linear_10pct_s1,,,,,,linear
+,0.001,,1,4000,61.8,953002,0.4784,0.4749,finetune_10pct_s1,Sohila Wael,1166.0,0.0416,269.7,Tesla T4,finetune
+,0.001,,1,2600,40.3,953002,0.4907,0.4889,baseline_10pct_s1,Sohila Wael,1166.0,0.0413,269.7,Tesla T4,baseline
+linear,0.003,,2,2400,2.73,650,0.2948,0.2914,linear_10pct_s2,,,,,,linear
+,0.001,,2,3400,52.7,953002,0.4977,0.493,finetune_10pct_s2,Sohila Wael,1166.0,0.0433,269.7,Tesla T4,finetune
+,0.001,,2,3300,50.9,953002,0.4969,0.493,baseline_10pct_s2,Sohila Wael,1166.0,0.0436,269.7,Tesla T4,baseline
