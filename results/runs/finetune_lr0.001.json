@@ -1,0 +1,15 @@
+{
+  "run": "finetune_lr0.001",
+  "member": "Sohila Wael",
+  "lr": 0.001,
+  "seed": 0,
+  "n_train": 11662,
+  "steps": 3300,
+  "params": 953002,
+  "train_time_s": 52.8,
+  "infer_ms_per_img": 0.0451,
+  "peak_gpu_mem_MB": 269.7,
+  "gpu": "Tesla T4",
+  "val_acc": 0.6806,
+  "val_f1": 0.6796
+}
