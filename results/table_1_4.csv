@@ -1,6 +1,4 @@
-,val_acc,val_acc,val_f1,val_f1,test_acc,test_acc,test_f1,test_f1,100% val_f1,100% test_f1
-,mean,std,mean,std,mean,std,mean,std,,
-model,,,,,,,,,,
+model,val_acc_mean,val_acc_std,val_f1_mean,val_f1_std,test_acc_mean,test_acc_std,test_f1_mean,test_f1_std,val_f1_100pct,test_f1_100pct
 fine-tuned encoder,0.4892,0.0099,0.4847,0.0092,0.4453,0.013,0.4387,0.0114,0.6919,0.6374
 linear probe,0.2984,0.0039,0.2949,0.0038,0.282,0.0053,0.2745,0.0056,0.3509,0.3242
 supervised baseline,0.4938,0.0031,0.4894,0.0033,0.4693,0.0374,0.4632,0.0365,0.7144,0.6457
