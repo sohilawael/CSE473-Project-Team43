@@ -24,3 +24,8 @@ At 10% of the TRAIN labels (1,166 images, same subset for all), with three seeds
   because they are drawn around the real TRAIN codes, the region the decoder learned.
 - Class-conditional samples will mostly capture the colour and background of each class rather than
   the object's shape, since in Milestone 1 the VAE organised images by brightness, colour and background.
+
+## Milestone 2 – Step 4 (VAE-GAN) – Sohila Wael
+- VAE-GAN samples will be sharper than VAE samples, because the discriminator pushes the decoder towards realistic images.
+- VAE-GAN FID will be lower than the VAE's (228.8), because the generated images will be closer to real images.
+- Reconstruction MSE on VAL will go down compared with the VAE (0.0181).
