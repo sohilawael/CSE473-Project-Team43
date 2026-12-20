@@ -454,5 +454,9 @@
       "val_mse": 0.019563,
       "fid_2048": 258.47
     }
-  ]
+  ],
+  "status": "completed - selected as the final VAE-GAN (lowest final FID_2048 of the 3 runs)",
+  "decision_rule_result": "samples not black: PASS; FID_2048 <= 236 (R1): FAIL (258.47)",
+  "observation": "sharper, more textured samples and rebuilds than the VAE, but with checkerboard artifacts from ConvTranspose2d upsampling; training stable, FID still decreasing at epoch 40",
+  "figure": "results/figures/m2_vaegan_lam10_reconly_check.png"
 }
