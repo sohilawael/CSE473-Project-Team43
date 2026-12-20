@@ -1,0 +1,35 @@
+{
+  "run": "m2_gen_vae_recon_val",
+  "model": "VAE R1",
+  "split": "VAL",
+  "n_images": 1296,
+  "recon_mse_per_pixel": 0.018122,
+  "pixel_scale": "[0, 1]",
+  "recon_from": "posterior mean mu",
+  "fixed_val_indices": [
+    0,
+    130,
+    260,
+    390,
+    516,
+    646,
+    776,
+    906,
+    1036,
+    1166
+  ],
+  "interp_pairs": [
+    [
+      0,
+      1036
+    ],
+    [
+      390,
+      776
+    ],
+    [
+      260,
+      1166
+    ]
+  ]
+}
