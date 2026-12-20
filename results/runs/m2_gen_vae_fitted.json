@@ -1,0 +1,14 @@
+{
+  "run": "m2_gen_vae_fitted",
+  "model": "VAE R1",
+  "sampler": "Gaussian fitted to TRAIN codes",
+  "n_generated": 10000,
+  "real_set": "TRAIN",
+  "n_real": 11662,
+  "fid": 237.71,
+  "kid_mean": 0.20201,
+  "kid_std": 0.00256,
+  "gen_time_per_image_ms": 0.1822,
+  "seed": 0,
+  "metric_impl": "torchmetrics 1.9.0 (FID feature=2048, KID subset_size=1000)"
+}
