@@ -1,0 +1,50 @@
+{
+  "run": "vaegan_quicktest",
+  "model": "VAE-GAN",
+  "lambda_adv": 100,
+  "beta": 1.0,
+  "epochs": 3,
+  "adv_start_epoch": 1,
+  "kl_warmup_epochs": 10,
+  "batch_size": 128,
+  "opt_G": "Adam lr 1e-3",
+  "opt_D": "Adam lr 2e-4 betas (0.5, 0.999)",
+  "label_smoothing_real": 0.9,
+  "D_fakes": "reconstructions + N(0,I) samples",
+  "seed": 0,
+  "train_time_s": 51.4,
+  "peak_gpu_mem_MB": 6990,
+  "weights_sha256": "00068b3774e89a3d251381d7efe5f71e175019d82566e3c468c6317befb4ee99",
+  "history": [
+    {
+      "epoch": 1,
+      "adv_on": false,
+      "rec": 8134.8,
+      "kl": 53.5,
+      "val_mse": 0.044469
+    },
+    {
+      "epoch": 2,
+      "adv_on": true,
+      "rec": 7628.9,
+      "kl": 117.0,
+      "g_adv": 1.3775,
+      "d_loss": 1.0926,
+      "p_real": 0.6278,
+      "p_fake": 0.3304,
+      "val_mse": 0.033383
+    },
+    {
+      "epoch": 3,
+      "adv_on": true,
+      "rec": 7458.5,
+      "kl": 144.4,
+      "g_adv": 1.4254,
+      "d_loss": 1.0157,
+      "p_real": 0.6922,
+      "p_fake": 0.2472,
+      "val_mse": 0.029991,
+      "fid_2048": 289.43
+    }
+  ]
+}
