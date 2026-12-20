@@ -17,3 +17,10 @@ At 10% of the TRAIN labels (1,166 images, same subset for all), with three seeds
 - Linear probe: smallest drop from its 100% score, because it learns only 650 parameters on frozen VAE features, and 1,166 examples are enough for that. Its level stays low (about 0.35 macro-F1 at 100%).
 - Supervised baseline: largest drop, because it must learn about 1.3M parameters from random initialisation with only 1,166 labelled images, so it overfits.
 - Fine-tuned encoder: drops less than the baseline and beats it at 10%, because it starts from the VAE encoder, which already learned from all TRAIN images without labels. At 100% the two were tied, so pretraining should help mainly when labels are scarce.
+
+## Milestone 2 – Step 3 (Generation) – Sohila Wael
+- Prior N(0, I) samples: blurry but image-like, because the KL term pulled the codes toward N(0, I), but only partly.
+- Fitted-Gaussian samples will look more realistic than N(0, I) samples and have a lower FID,
+  because they are drawn around the real TRAIN codes, the region the decoder learned.
+- Class-conditional samples will mostly capture the colour and background of each class rather than
+  the object's shape, since in Milestone 1 the VAE organised images by brightness, colour and background.
