@@ -454,5 +454,8 @@
       "val_mse": 0.018626,
       "fid_2048": 373.09
     }
-  ]
+  ],
+  "status": "failed",
+  "failure": "most prior samples collapsed to black (sigmoid saturation) and FID_2048 oscillated (283 at epoch 15 -> 373 at epoch 40; R1 VAE = 236 on the same scale). Reconstructions stayed fine (VAL MSE 0.0186). Cause: adversarial loss on prior samples pushes them into the saturated region with no reconstruction term to anchor them.",
+  "figure": "results/figures/m2_vaegan_lam10_check.png"
 }
