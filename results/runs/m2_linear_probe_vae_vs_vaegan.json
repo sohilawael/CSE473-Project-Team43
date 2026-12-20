@@ -1,0 +1,19 @@
+{
+  "run": "m2_linear_probe_vae_vs_vaegan",
+  "probe": "logistic regression on standardised latent means (TRAIN stats)",
+  "same_procedure_for_both": true,
+  "results": {
+    "VAE R1": {
+      "val_acc": 0.3511,
+      "val_f1": 0.3451,
+      "test_acc": 0.342,
+      "test_f1": 0.3228
+    },
+    "VAE-GAN": {
+      "val_acc": 0.3434,
+      "val_f1": 0.3374,
+      "test_acc": 0.34,
+      "test_f1": 0.3215
+    }
+  }
+}
