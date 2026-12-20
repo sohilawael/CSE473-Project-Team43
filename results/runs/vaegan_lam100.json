@@ -424,5 +424,8 @@
       "val_mse": 0.023149,
       "fid_2048": 536.32
     }
-  ]
+  ],
+  "status": "failed",
+  "failure": "prior samples collapsed to near-black images (mode collapse; FID_2048 295 -> ~530 after adversarial term switched on at epoch 10); checkerboard artifacts in reconstructions. Cause: adversarial weight lambda=100 too strong.",
+  "figure": "results/figures/m2_vaegan_lam100_check.png"
 }
