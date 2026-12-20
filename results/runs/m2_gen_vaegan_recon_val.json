@@ -1,0 +1,11 @@
+{
+  "run": "m2_gen_vaegan_recon_val",
+  "model": "VAE-GAN (vaegan_lam10_reconly)",
+  "split": "VAL",
+  "recon_mse_per_pixel": 0.019563,
+  "vae_r1_recon_mse_per_pixel": 0.018122,
+  "pixel_scale": "[0, 1]",
+  "recon_from": "posterior mean mu",
+  "train_time_s_vaegan": 515.1,
+  "train_time_s_vae_r1": 120.4
+}
