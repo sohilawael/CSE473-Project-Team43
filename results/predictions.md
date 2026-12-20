@@ -29,3 +29,9 @@ At 10% of the TRAIN labels (1,166 images, same subset for all), with three seeds
 - VAE-GAN samples will be sharper than VAE samples, because the discriminator pushes the decoder towards realistic images.
 - VAE-GAN FID will be lower than the VAE's (228.8), because the generated images will be closer to real images.
 - Reconstruction MSE on VAL will go down compared with the VAE (0.0181).
+
+### Step 4 – run 3 decision rule (written before the run) – Sohila Wael
+Run 3 changes one thing vs run 2: the discriminator judges reconstructions only (slide 29).
+It is accepted as the final VAE-GAN if, at the last epoch (40): prior samples are not black,
+and FID_2048 <= 236 (R1 VAE on the same scale). Otherwise training stops, the run with the
+lowest final FID_2048 is reported, and the negative result is explained.
