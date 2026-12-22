@@ -1,0 +1,5 @@
+run,member,lr,seed,n_train,steps,params,train_time_s,infer_ms_per_img,peak_gpu_mem_MB,gpu,val_acc,val_f1
+efficient_lr0.001,Amr Abdel Gawad,0.001,0,11662,6000,349474,162.3,0.056,575.1,Tesla T4,0.7778,0.7765
+efficient_lr0.003,Amr Abdel Gawad,0.003,0,11662,3600,349474,97.9,0.0552,575.1,Tesla T4,0.7948,0.7944
+efficient_lr0.0003,Amr Abdel Gawad,0.0003,0,11662,6000,349474,163.5,0.0564,575.1,Tesla T4,0.7454,0.7432
+efficient_lr0.0001,Amr Abdel Gawad,0.0001,0,11662,6000,349474,163.8,0.0563,575.1,Tesla T4,0.716,0.7153

@@ -1,0 +1,10 @@
+{
+  "evaluated_on": "TEST",
+  "best_run": "efficient_lr0.003",
+  "acc_100": 0.796,
+  "f1_100": 0.796,
+  "acc_10_mean": 0.5473,
+  "acc_10_std": 0.0081,
+  "f1_10_mean": 0.5434,
+  "f1_10_std": 0.0062
+}
