@@ -1,0 +1,15 @@
+{
+  "run": "efficient_10pct_s0",
+  "member": "Amr Abdel Gawad",
+  "lr": 0.003,
+  "seed": 0,
+  "n_train": 1166,
+  "steps": 1600,
+  "params": 349474,
+  "train_time_s": 44.1,
+  "infer_ms_per_img": 0.0562,
+  "peak_gpu_mem_MB": 575.1,
+  "gpu": "Tesla T4",
+  "val_acc": 0.5764,
+  "val_f1": 0.5759
+}
