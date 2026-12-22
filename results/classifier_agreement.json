@@ -1,0 +1,53 @@
+{
+  "classifier_checkpoint": "step2_sgd_nesterov_lr3p16e-2_s0_best.pt",
+  "classifier_sha256": "2f117964f8326b26a2a6257bef74114b23d87df979d9825daf7e0623dd205b35",
+  "classifier_test_f1": 0.8715,
+  "vae_r1_reproduced": {
+    "val_mse": 0.018464,
+    "train_time_s": 33.9,
+    "sha256": "b13459ddd63dfb0648b95476ff9946c0dcc9cdd02b0baee6f6d38395b451da28"
+  },
+  "vaegan_reproduced": {
+    "val_mse": 0.019273,
+    "train_time_s": 84.5,
+    "sha256": "8e961be8ea8d6fec38f301c2c6650518e87ecae375d4270cd469607ad4cb544c"
+  },
+  "vae_r1_agreement": {
+    "generator": "VAE R1",
+    "n_samples": 10000,
+    "per_class_samples": 1000,
+    "overall_agreement": 0.1775,
+    "per_class_agreement": {
+      "stingray": 0.862,
+      "coucal": 0.001,
+      "limpkin": 0.02,
+      "Bedlington terrier": 0.001,
+      "Border terrier": 0.0,
+      "butcher shop": 0.0,
+      "French horn": 0.0,
+      "rubber eraser": 0.43,
+      "umbrella": 0.004,
+      "acorn": 0.457
+    },
+    "seed": 0
+  },
+  "vaegan_agreement": {
+    "generator": "VAE-GAN (vaegan_lam10_reconly)",
+    "n_samples": 10000,
+    "per_class_samples": 1000,
+    "overall_agreement": 0.1791,
+    "per_class_agreement": {
+      "stingray": 0.567,
+      "coucal": 0.0,
+      "limpkin": 0.261,
+      "Bedlington terrier": 0.157,
+      "Border terrier": 0.022,
+      "butcher shop": 0.054,
+      "French horn": 0.0,
+      "rubber eraser": 0.013,
+      "umbrella": 0.701,
+      "acorn": 0.016
+    },
+    "seed": 0
+  }
+}

@@ -35,3 +35,26 @@ Run 3 changes one thing vs run 2: the discriminator judges reconstructions only 
 It is accepted as the final VAE-GAN if, at the last epoch (40): prior samples are not black,
 and FID_2048 <= 236 (R1 VAE on the same scale). Otherwise training stops, the run with the
 lowest final FID_2048 is reported, and the negative result is explained.
+
+## Milestone 2 – Step 1 (Three From-Scratch Classifiers) – Youssef Ahmed
+- Expected Winner (by VAL macro-F1 at 100% labels): **ResNet-64** (followed by Efficient Network MBConv, with Small ViT trailing on 11,662 training images).
+- Reasoning:
+  1. Strong convolutional inductive bias on 64×64 RGB images under fixed Milestone 1 augmentation (`flip + 4 px reflect pad + random 64×64 crop`), whereas a ViT trained from scratch lacks locality priors on 11.6k images.
+  2. ResNet-64 (~2.80M parameters, 18 weighted layers with skip connections and a 3×3 stride-1 stem preserving full 64×64 resolution in Stage 1) provides higher capacity than the M1 supervised baseline (953k params, VAL F1 = 0.7144) while optimizing cleanly within 6,000 steps.
+  3. Expected to clearly beat both M1 baselines while remaining below the ImageNet-1k pretrained ResNet-18 reference (TEST F1 = 0.9416).
+
+## Milestone 2 – Step 2 (Five Optimisers Study on ResNet-64) – Youssef Ahmed
+- Expected Winner (by VAL accuracy & macro-F1): **AdamW** (at `lr = 1e-3` or `3.16e-3`), followed closely by **NAdam** and **SGD + Nesterov**, with **Adam** slightly behind AdamW and **RMSprop** trailing or showing higher LR sensitivity.
+- Reasoning:
+  1. Under PyTorch library defaults, AdamW is the only optimiser with built-in decoupled regularisation (`weight_decay = 0.01`), expected to curb overfitting on 2.8M params / 11.6k images.
+  2. Adaptive first+second moment optimisers (NAdam, Adam, AdamW) should reach 90% of their peak VAL accuracy in fewer steps than SGD + Nesterov.
+  3. RMSprop (default `momentum = 0.0`) lacks first-moment smoothing and should show narrower LR stability.
+
+## Milestone 2 – Step 5 (Usefulness of Generated Images at 10% Labels) – Youssef Ahmed
+- Generator Chosen (Brief Slide 36): **VAE R1** (lower FID: `235.29` vs. VAE-GAN `246.19`).
+- Classifier & Optimiser: **ResNet-64** + **SGD + Nesterov** (`lr = 3.16e-2`, `momentum = 0.9`, `cosine`).
+- Expected Outcome (Ratio 1 vs. Ratio 0 across 3 seeds): **Ratio 1 (real + generated) is expected to slightly hurt or tie with Ratio 0 (real only)** on VAL macro-F1.
+- Reasoning:
+  1. High VAE FID (`235.29`) and blurry outputs that capture colour/background more than sharp object structure.
+  2. Fitting per-class diagonal-covariance Gaussians on only ~117 labelled codes per class (Slide 37) limits synthetic diversity and introduces distribution mismatch.
+  3. Mixing 50% blurry synthetic images into 10% real data is more likely to inject label noise than useful novel intra-class variation.

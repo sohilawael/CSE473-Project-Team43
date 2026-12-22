@@ -1,0 +1,96 @@
+# CSE473 Milestone 2 (Step 2: Five Optimisers Study) — Selected Classifier: ResNet-64
+# Strict Milestone 2 Brief (Slides 15–19 & Table 2.2 Slide 39):
+#   - Selected classifier from Step 1: ResNet-64 (2,797,610 params, best VAL macro-F1 = 0.8801)
+#   - 5 optimisers: SGD + Nesterov (momentum=0.9), RMSprop, Adam, NAdam, AdamW
+#   - Remaining optimiser hyperparameters are exact PyTorch library defaults (explicitly recorded)
+#   - 3 learning rates per optimiser, evenly spaced on a log10 scale (0.5 decade steps, factor sqrt(10) ≈ 3.1623)
+#   - Total grid = 15 runs (seed=0), NOT counted towards the Step 1 4-trial limit
+#   - Best overall (optimizer, lr) repeated with 2 further seeds (seeds 1 and 2; 3 seeds total -> mean ± std)
+#   - Best seed run is 'the best classifier', evaluated ONCE on TEST with SHA-256 verification.
+
+member: "Youssef Ahmed"
+
+defaults:
+  arch: resnet64
+  channels: [32, 64, 128, 256]
+  blocks_per_stage: [2, 2, 2, 2]
+  normalize_input: true
+  use_10pct: false
+  dropout: 0.0
+  seed: 0
+  extra_seeds: [1, 2]
+  batch_size: 128
+  max_steps: 6000
+  eval_every: 100
+  patience: 10
+  scheduler: cosine
+  min_lr: 0.000001
+
+# 5 optimisers x 3 evenly log-spaced learning rates = 15 runs
+# Exact PyTorch library defaults are used for every unspecified setting:
+#   - SGD+Nesterov : momentum=0.9, nesterov=True, dampening=0.0, weight_decay=0.0
+#   - RMSprop      : alpha=0.99, eps=1e-8, weight_decay=0.0, momentum=0.0, centered=False
+#   - Adam         : betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0, amsgrad=False
+#   - NAdam        : betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0, momentum_decay=0.004
+#   - AdamW        : betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01, amsgrad=False
+optimizers:
+  - key: sgd_nesterov
+    display_name: "SGD + Nesterov"
+    pytorch_class: "torch.optim.SGD"
+    lrs: [0.01, 0.03162278, 0.1]
+    lr_labels: ["1e-2", "3.16e-2", "1e-1"]
+    rationale: "Unnormalized SGD updates require ~10-30x higher LRs than adaptive methods; 10^-2.0 to 10^-1.0 spans the standard CNN/ResNet Nesterov regime."
+    kwargs:
+      momentum: 0.9
+      nesterov: true
+      dampening: 0.0
+      weight_decay: 0.0
+
+  - key: rmsprop
+    display_name: "RMSprop"
+    pytorch_class: "torch.optim.RMSprop"
+    lrs: [0.0001, 0.00031623, 0.001]
+    lr_labels: ["1e-4", "3.16e-4", "1e-3"]
+    rationale: "RMSprop lacks first-moment smoothing at default momentum=0 and typically destabilizes above 1e-3 on deep CNNs; 10^-4.0 to 10^-3.0 covers its stable operating window."
+    kwargs:
+      alpha: 0.99
+      eps: 1.0e-8
+      weight_decay: 0.0
+      momentum: 0.0
+      centered: false
+
+  - key: adam
+    display_name: "Adam"
+    pytorch_class: "torch.optim.Adam"
+    lrs: [0.00031623, 0.001, 0.00316228]
+    lr_labels: ["3.16e-4", "1e-3", "3.16e-3"]
+    rationale: "Adaptive first+second moments center around the canonical 1e-3; 10^-3.5 to 10^-2.5 brackets both conservative and aggressive ResNet-64 regimes from Step 1."
+    kwargs:
+      betas: [0.9, 0.999]
+      eps: 1.0e-8
+      weight_decay: 0.0
+      amsgrad: false
+
+  - key: nadam
+    display_name: "NAdam"
+    pytorch_class: "torch.optim.NAdam"
+    lrs: [0.00031623, 0.001, 0.00316228]
+    lr_labels: ["3.16e-4", "1e-3", "3.16e-3"]
+    rationale: "NAdam combines Adam adaptive scaling with Nesterov lookahead; shares Adam's 10^-3.5 to 10^-2.5 log-spaced operating window."
+    kwargs:
+      betas: [0.9, 0.999]
+      eps: 1.0e-8
+      weight_decay: 0.0
+      momentum_decay: 0.004
+
+  - key: adamw
+    display_name: "AdamW"
+    pytorch_class: "torch.optim.AdamW"
+    lrs: [0.00031623, 0.001, 0.00316228]
+    lr_labels: ["3.16e-4", "1e-3", "3.16e-3"]
+    rationale: "AdamW uses decoupled weight decay (PyTorch default 0.01) on the same adaptive LR scale (10^-3.5 to 10^-2.5), matching the winning Step 1 ResNet-64 LR region."
+    kwargs:
+      betas: [0.9, 0.999]
+      eps: 1.0e-8
+      weight_decay: 0.01
+      amsgrad: false

@@ -1,0 +1,5 @@
+run,status,member,lr,weight_decay,seed,n_train,steps,best_step,params,train_time_s,infer_ms_per_img,peak_gpu_mem_MB,gpu,val_acc,val_f1,checkpoint_sha256
+resnet64_t01_adamw_lr1e-3_wd1e-4_cos,completed,Youssef Ahmed,0.001,0.0001,0,11662,6000,5800,2797610,1194.0,0.4554,1972.4,Tesla T4,0.8773,0.8774,a8fe663a46bc51e6b0be25fde06c8632904e39f5e69c001a606b6fd76f7612ca
+resnet64_t02_adamw_lr3e-3_wd1e-4_cos,completed,Youssef Ahmed,0.003,0.0001,0,11662,6000,5500,2797610,1201.6,0.4545,1975.0,Tesla T4,0.8804,0.8801,c9235c11baa23b4daecdf982f198a520aa90ff708befbc39436adf16c404c890
+resnet64_t03_adamw_lr3e-4_wd1e-4_cos,completed,Youssef Ahmed,0.0003,0.0001,0,11662,6000,5200,2797610,831.8,0.0556,1984.3,NVIDIA A100-SXM4-40GB,0.8426,0.8416,bc41ccb574b31ea2cc05ddc606be2d09848574086d9b0ae344edf45278636a4b
+resnet64_t04_adamw_lr1e-3_wd1e-3_cos,completed,Youssef Ahmed,0.001,0.001,0,11662,2800,1800,2797610,86.8,0.0558,1439.2,NVIDIA A100-SXM4-40GB,0.8341,0.8325,44f79c82b347de860d1d55e45bd7e3f0112a72219e6f0e65241f771d8f342c4a

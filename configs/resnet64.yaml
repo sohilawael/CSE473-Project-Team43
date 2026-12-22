@@ -1,0 +1,63 @@
+# CSE473 Milestone 2 (Step 1: Advanced Classifiers) — From-Scratch ResNet-64
+# Strict Milestone 2 Brief (Slides 7 & 14) & Milestone 1 parity:
+#   - Same TRAIN/VAL/TEST split indices (data/splits/*_idx.npy)
+#   - Same augmentation: random left-right flip + 4 px reflect pad + random 64x64 crop
+#   - Same step budget: max_steps = 6000, batch_size = 128
+#   - Same VAL early stopping: eval_every = 100, patience = 10 on VAL macro-F1
+#   - Strict hyperparameter trial budget: at most 4 trials (Slide 14), all at 100% TRAIN labels
+
+member: "Youssef Ahmed"   # Override via CLI --member "<Your Name>"
+
+defaults:
+  arch: resnet64
+  channels: [32, 64, 128, 256]
+  blocks_per_stage: [2, 2, 2, 2]
+  normalize_input: true
+  use_10pct: false
+  seed: 0
+  batch_size: 128
+  max_steps: 6000
+  eval_every: 100
+  patience: 10
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.0001
+  beta2: 0.999
+  scheduler: cosine
+  min_lr: 0.000001
+  dropout: 0.0
+
+# 4 trials (strictly within the Slide 14 maximum of 4 trials per classifier):
+#   t01: baseline AdamW + cosine (lr = 1e-3, wd = 1e-4)
+#   t02: higher learning rate   (lr = 3e-3, wd = 1e-4)
+#   t03: lower learning rate    (lr = 3e-4, wd = 1e-4)
+#   t04: stronger regularisation (lr = 1e-3, wd = 1e-3)
+# Tip: You can also run t01..t03 first with --trial and adjust t04's lr to the best of t01..t03.
+trials:
+  - name: resnet64_t01_adamw_lr1e-3_wd1e-4_cos
+    optimizer: AdamW
+    lr: 0.001
+    weight_decay: 0.0001
+    dropout: 0.0
+    scheduler: cosine
+
+  - name: resnet64_t02_adamw_lr3e-3_wd1e-4_cos
+    optimizer: AdamW
+    lr: 0.003
+    weight_decay: 0.0001
+    dropout: 0.0
+    scheduler: cosine
+
+  - name: resnet64_t03_adamw_lr3e-4_wd1e-4_cos
+    optimizer: AdamW
+    lr: 0.0003
+    weight_decay: 0.0001
+    dropout: 0.0
+    scheduler: cosine
+
+  - name: resnet64_t04_adamw_lr1e-3_wd1e-3_cos
+    optimizer: AdamW
+    lr: 0.001
+    weight_decay: 0.001
+    dropout: 0.0
+    scheduler: cosine
