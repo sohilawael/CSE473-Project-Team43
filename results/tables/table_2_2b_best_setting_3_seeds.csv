@@ -1,6 +1,0 @@
-seed,val_acc,val_macro_f1,steps_to_90pct,test_acc,test_macro_f1
-0,0.8742,0.875,2000,0.872,0.8715
-1,0.8642,0.8641,1800,not evaluated,not evaluated
-2,0.8596,0.859,1500,not evaluated,not evaluated
-mean,0.866,0.866,1766.7,,
-std,0.0075,0.0082,251.7,,
