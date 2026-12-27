@@ -1,0 +1,3 @@
+encoder,val_acc,val_macro_f1,test_acc,test_macro_f1
+VAE R1,0.3511,0.3451,0.3420,0.3228
+VAE-GAN,0.3434,0.3374,0.3400,0.3215

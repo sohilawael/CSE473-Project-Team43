@@ -1,0 +1,4 @@
+sampler,n_generated,fid,kid_mean,kid_std,gen_time_per_image_ms,seed
+prior N(0,I),10000,228.81,0.19494,0.00205,0.1707,0
+Gaussian fitted to TRAIN codes,10000,237.71,0.20201,0.00256,0.1822,0
+per-class Gaussians (1000/class),10000,235.29,0.19723,0.00255,0.1751,0
