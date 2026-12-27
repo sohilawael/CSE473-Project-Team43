@@ -37,7 +37,7 @@ Team T43 works with ten ImageNet-1k classes. No other team shares any of them, s
   - **VAL** — a stratified 10 % of each class's training images; used for every choice of settings.
   - **TEST** — the 50 official ILSVRC-2012 validation images per class (500 images); used only for final evaluation.
 - **Data policy:** the images are never committed to this repository (ImageNet terms of access: non-commercial research and education). Only the split index files and the build report are versioned; the image array is kept on the team's shared Drive.
-- Details of the build and the dataset statistics are in `notebooks/01_dataset_walkthrough.ipynb` and `results/dataset_report.json`.
+- Details of the build and the dataset statistics are in `notebooks/cse473-team43-dataset-walkthrough.ipynb` and `results/dataset_report.json`.
 
 ## Milestone 1: Encoder and classification
 
