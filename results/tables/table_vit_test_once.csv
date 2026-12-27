@@ -1,2 +1,0 @@
-run,lr,n_test,val_acc,val_macro_f1,test_acc,test_macro_f1,note
-vit_lr0.0001,1e-4,500,0.7145,0.7092,0.7040,0.6990,TEST evaluated once; lr chosen on VAL; Kaggle commit v4 (T4)
