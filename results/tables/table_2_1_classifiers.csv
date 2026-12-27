@@ -1,7 +1,0 @@
-model,params,val_acc,val_macro_f1,test_acc,test_macro_f1,train_time_s,peak_gpu_mb
-M1 fine-tuned VAE encoder,953002,0.6937,0.6919,0.638,0.6374,61.3,269.7
-M1 supervised baseline,953002,0.716,0.7144,0.646,0.6457,72.2,269.7
-ViT (M2),1834186,0.7145,0.7092,0.704,0.699,339.9,680.1
-Efficient MBConv (M2),349474,0.7948,0.7944,0.796,0.796,97.9,not recorded
-ResNet-64 t02 (M2),2797610,0.8804,0.8801,0.85,0.8504,1201.6,1975.0
-"Pretrained ResNet-18 (reference, TEST only)",11181642,,,0.942,0.9416,302.0,1309.0
