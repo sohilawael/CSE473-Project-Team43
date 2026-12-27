@@ -1,0 +1,12 @@
+study,prediction,result,verdict
+Classifiers (Youssef),ResNet-64 wins on VAL macro-F1,0.8801 vs 0.7944 vs 0.7092,confirmed
+Optimisers (Youssef),AdamW wins,SGD+Nesterov won (0.8750); AdamW best 0.8657,refuted
+Optimisers (Youssef),Adaptive reach 90% faster,NAdam/AdamW 1300-1600 vs SGD 1500-2000 steps,confirmed
+Optimisers (Youssef),RMSprop trails,"best 0.8610, lowest",confirmed
+Efficient (Amr),VAL F1 about 0.7,0.7944,wrong
+Efficient (Amr),best lr 1e-3,3e-3,wrong
+Efficient (Amr),10% labels slightly above 0.489,0.5839 +/- 0.0092,wrong
+Generation (Sohila),"Fitted-Gaussian samples look more realistic and have lower FID than N(0,I)",FID fitted 237.71 vs prior 228.81 (prior slightly lower),refuted
+VAE-GAN (Sohila),Sharper samples than the autoencoder,rebuilds sharper/textured with checkerboard; prior samples collapsed in 2 of 3 runs,partly confirmed
+VAE-GAN (Sohila),FID lower than autoencoder (228.8),252.97,refuted
+VAE-GAN (Sohila),VAL recon error lower than 0.0181,0.019563,refuted

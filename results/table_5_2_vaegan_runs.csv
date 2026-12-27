@@ -1,0 +1,4 @@
+run,lambda,fakes_shown_to_discriminator,fid2048_epoch10,fid2048_epoch40,val_mse_epoch40,outcome
+vaegan_lam100,100,rebuilds + prior samples,294.84,536.32,0.023149,failed (prior samples collapsed to black)
+vaegan_lam10,10,rebuilds + prior samples,293.03,373.09,0.018626,failed (most prior samples black; FID oscillated)
+vaegan_lam10_reconly,10,rebuilds only,293.07,258.47,0.019563,selected as final (rule FID<=236 not met)
