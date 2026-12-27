@@ -1,3 +1,0 @@
-dtype,max_param_difference_10_steps,tolerance,result
-float32,1.49e-08,1e-06,passed
-float64,2.78e-17,1e-12,passed
